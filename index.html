@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC - Campanha de Saúde</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏥 Calculadora de IMC</h1>
+            <p class="subtitle">Campanha de Saúde e Bem-estar</p>
+        </header>
+
+        <main class="main-content">
+            <div class="calculator-card">
+                <h2>Calcule seu Índice de Massa Corporal</h2>
+                
+                <form id="imcForm" class="imc-form">
+                    <div class="form-group">
+                        <label for="sexo">Sexo:</label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="">Selecione o sexo</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idade">Idade:</label>
+                        <input type="number" id="idade" name="idade" min="2" max="120" placeholder="Ex: 25" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="peso">Peso (kg):</label>
+                        <input type="number" id="peso" name="peso" min="20" max="300" step="0.1" placeholder="Ex: 70.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="altura">Altura (cm):</label>
+                        <input type="number" id="altura" name="altura" min="100" max="250" placeholder="Ex: 170" required>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">Calcular IMC</button>
+                </form>
+
+                <div id="resultado" class="resultado hidden">
+                    <div class="result-header">
+                        <h3>Seu Resultado</h3>
+                        <div class="imc-value">
+                            <span id="imcNumero">0</span>
+                            <small>kg/m²</small>
+                        </div>
+                    </div>
+
+                    <div class="classification">
+                        <h4>Classificação:</h4>
+                        <p id="classificacao" class="classification-text"></p>
+                    </div>
+
+                    <div class="health-info">
+                        <h4>Informações de Saúde:</h4>
+                        <p id="infoSaude"></p>
+                    </div>
+
+                    <div class="recommendations">
+                        <h4>Recomendações:</h4>
+                        <ul id="recomendacoes"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>📊 Sobre o IMC</h3>
+                <p>O Índice de Massa Corporal (IMC) é uma medida internacional usada para calcular se uma pessoa está no peso ideal.</p>
+                
+                <div class="tables-container">
+                    <div class="table-section">
+                        <h4>Classificação para Adultos (18-65 anos)</h4>
+                        <table class="imc-table">
+                            <thead>
+                                <tr>
+                                    <th>IMC</th>
+                                    <th>Classificação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>&lt; 18.5</td><td>Abaixo do peso</td></tr>
+                                <tr><td>18.5 - 24.9</td><td>Peso normal</td></tr>
+                                <tr><td>25.0 - 29.9</td><td>Sobrepeso</td></tr>
+                                <tr><td>30.0 - 34.9</td><td>Obesidade grau I</td></tr>
+                                <tr><td>35.0 - 39.9</td><td>Obesidade grau II</td></tr>
+                                <tr><td>≥ 40.0</td><td>Obesidade grau III</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-section">
+                        <h4>Diferenças por Sexo</h4>
+                        <p><strong>Mulheres:</strong> Tendem a ter mais gordura corporal e menor massa muscular</p>
+                        <p><strong>Homens:</strong> Geralmente têm mais massa muscular e menos gordura corporal</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>💪 Mantenha-se saudável! Consulte sempre um profissional de saúde.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
